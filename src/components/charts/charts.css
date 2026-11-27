@@ -1,0 +1,257 @@
+.chart {
+  width: 100%;
+}
+
+/* ---------- 柱状图（HTML 布局，自适应宽度） ---------- */
+
+.bars {
+  display: grid;
+  gap: 10px;
+  height: 186px;
+  padding: 10px 2px 0;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.bar-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.bar {
+  width: 100%;
+  max-width: 46px;
+  height: var(--h, 0%);
+  border-radius: 9px 9px 6px 6px;
+  background: rgba(78, 124, 246, 0.26);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 4px;
+  overflow: hidden;
+  animation: bar-rise 560ms var(--ease-spring-soft) both;
+  transition: background-color var(--dur-base), filter var(--dur-base);
+}
+
+.bar span {
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #3f63cb;
+  line-height: 1;
+}
+
+.bar.is-today {
+  background: linear-gradient(180deg, #5a86f8, var(--c-primary));
+  box-shadow: 0 6px 16px rgba(78, 124, 246, 0.28);
+}
+
+.bar.is-today span {
+  color: #fff;
+}
+
+.bar-col:hover .bar {
+  filter: brightness(1.06);
+}
+
+.bar-day {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+@keyframes bar-rise {
+  from {
+    height: 0;
+    opacity: 0.3;
+  }
+  to {
+    height: var(--h, 0%);
+    opacity: 1;
+  }
+}
+
+.donut__svg {
+  animation: donut-pop 680ms var(--ease-spring-soft) both;
+}
+
+@keyframes donut-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.stat-card {
+  transition: transform var(--dur-base) var(--ease-spring-soft),
+    box-shadow var(--dur-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pop);
+}
+
+.chart__cap {
+  text-align: right;
+  margin-top: -6px;
+}
+
+.donut {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.donut__legend {
+  flex: 1 1 160px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.donut__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  animation: rise-in 380ms var(--ease-out) both;
+}
+
+.donut__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.hbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hbar li {
+  display: grid;
+  grid-template-columns: 88px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.hbar__row {
+  animation: rise-in 380ms var(--ease-out) both;
+}
+
+.hbar__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.hbar__track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.hbar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #85b7eb, var(--c-primary));
+  width: var(--w, 0%);
+  animation: hbar-grow 640ms var(--ease-spring-soft) both;
+}
+
+@keyframes hbar-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--w, 0%);
+  }
+}
+
+.heatmap__grid {
+  display: grid;
+  gap: 3px;
+}
+
+.heatmap__cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  animation: cell-in 420ms var(--ease-out) backwards;
+  transition: transform var(--dur-fast);
+}
+
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.heatmap__cell:hover {
+  transform: scale(1.15);
+}
+
+.heatmap__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+}
+
+.stat-card strong {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.stat-card strong em {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  margin-left: 3px;
+}
